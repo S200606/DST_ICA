@@ -70,4 +70,57 @@ public class DrugLabelDao extends BaseDao {
         });
         return drugLabels;
     }
+    public DrugLabel findById(String id) {
+        final DrugLabel[] result = {null};
+
+        DBUtils.execSQL(connection -> {
+            try {
+                PreparedStatement preparedStatement = connection.prepareStatement(
+                        "select id, name, obj_cls, alternate_drug_available, dosing_information, " +
+                                "prescribing_markdown, source, text_markdown, summary_markdown, raw, drug_id " +
+                                "from drug_label where id = ?"
+                );
+
+                preparedStatement.setString(1, id);
+
+                ResultSet resultSet = preparedStatement.executeQuery();
+
+                if (resultSet.next()) {
+                    String labelId = resultSet.getString("id");
+                    String name = resultSet.getString("name");
+                    String obj_cls = resultSet.getString("obj_cls");
+                    boolean alternate_drug_available = resultSet.getBoolean("alternate_drug_available");
+                    boolean dosing_information = resultSet.getBoolean("dosing_information");
+                    String prescribing_markdown = resultSet.getString("prescribing_markdown");
+                    String source = resultSet.getString("source");
+                    String text_markdown = resultSet.getString("text_markdown");
+                    String summary_markdown = resultSet.getString("summary_markdown");
+                    String raw = resultSet.getString("raw");
+                    String drug_id = resultSet.getString("drug_id");
+
+                    result[0] = new DrugLabel(
+                            labelId,
+                            name,
+                            obj_cls,
+                            alternate_drug_available,
+                            dosing_information,
+                            prescribing_markdown,
+                            source,
+                            text_markdown,
+                            summary_markdown,
+                            raw,
+                            drug_id
+                    );
+                }
+
+                resultSet.close();
+                preparedStatement.close();
+
+            } catch (SQLException e) {
+                log.info("", e);
+            }
+        });
+
+        return result[0];
+    }
 }

@@ -76,8 +76,10 @@
                             <th>Name</th>
                             <th>Source</th>
                             <th>Summary</th>
+                            <th>Action</th>
                         </tr>
                         </thead>
+
                         <tbody>
                         <c:forEach items="${matched}" var="item" varStatus="loop">
                             <tr>
@@ -85,9 +87,18 @@
                                 <td>${item.name}</td>
                                 <td>${item.source}</td>
                                 <td>${item.summaryMarkdown}</td>
+                                <td>
+                                    <form method="post" action="<%=request.getContextPath()%>/riskAssessment/run" style="display:inline;">
+                                        <input type="hidden" name="sampleId" value="${sample.id}">
+                                        <input type="hidden" name="drugLabelId" value="${item.id}">
+                                        <input type="hidden" name="geneName" value="${item.name}">
+                                        <button type="submit" class="btn btn-sm btn-warning">
+                                            Assess Risk
+                                        </button>
+                                    </form>
+                                </td>
                             </tr>
                         </c:forEach>
-
                         </tbody>
                     </table>
                 </c:if>
